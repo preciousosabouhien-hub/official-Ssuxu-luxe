@@ -62,8 +62,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
             (item): item is CartItem =>
               typeof item?.product?.id === "string" &&
               typeof item?.variant?.id === "string" &&
+              Number.isFinite(Number(item?.variant?.price)) &&
+              Number(item.variant.price) >= 0 &&
               Number.isFinite(item.quantity) &&
-              item.quantity > 0
+              item.quantity > 0 &&
+              typeof item?.selectedOptions === "object"
           );
 
           setCart(validCart);
@@ -88,8 +91,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addToCart = (
     product: Product,
     variant: ProductVariant,
-    options: ProductOptions
-  ) => {
+    options: ProductOptions)=>{
+     if (!variant || typeof variant.id !== "string" || 
+      !Number.isFinite(Number(variant.price))){
+        console.error("Invalid product variant:", variant);
+        return;
+      }
     setCart((currentCart) => {
       const existingItem = currentCart.find(
         (item) => item.variant.id === variant.id
