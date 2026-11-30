@@ -56,13 +56,17 @@ async function ProductPageContent({ params }: ProductPageProps) {
   if (!data) {
     notFound();
   }
+const product: Product = {
+  ...data,
 
-  const product: Product = {
-    ...data,
-    product_variants: (data.product_variants ?? []).filter(
-      (variant) => variant.is_active
-    ),
-  } as Product;
+  category: Array.isArray(data.category)
+    ? data.category[0] ?? null
+    : data.category,
+
+  product_variants: (data.product_variants ?? []).filter(
+    (variant) => variant.is_active
+  ),
+};
 
   if (product.product_variants.length === 0) {
     notFound();
