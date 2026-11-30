@@ -29,7 +29,7 @@ export default function ContactFaq(){
                             <ScrollReveal delay={600}>
                             <details>
                                     <summary>Can I customize my wig? </summary>
-                                    <p>Contact us with ypur preferred stlye and requirements 
+                                    <p>Contact us with your preferred stlye and requirements 
                                         so our team can advise you on available options.</p>
                             </details>
                             </ScrollReveal>

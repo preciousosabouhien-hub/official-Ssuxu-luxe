@@ -1,166 +1,192 @@
-
- "use client";
+"use client";
 
 import {
-createContext,useContext, useEffect, useState, type ReactNode, } from "react";
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
-import type { Product } from "@/data/products";
+import type { Product, ProductVariant } from "@/types/product";
 
 export interface ProductOptions {
-length: string;
-laceType: string;
-density: string;
-color: string;
+  length: string;
+  laceType: string;
+  density: string;
+  color: string;
 }
 
 export interface CartItem {
-product: Product;
-quantity: number;
-selectedOptions: ProductOptions;
+  product: Product;
+  variant: ProductVariant;
+  quantity: number;
+  selectedOptions: ProductOptions;
 }
 
 interface CartContextType {
-cart: CartItem[];
-cartCount: number;
-subtotal: number;
-addToCart: (product: Product, options: ProductOptions) => void;
-increaseQuantity: (productId: number, 
-                   options: ProductOptions
-) => void;
-decreaseQuantity: (productId: number, 
-                   options: ProductOptions
-) => void;
-removeFromCart: (productId: number, selectedOptions?: ProductOptions) => void;
-clearCart: () => void;
+  cart: CartItem[];
+  cartCount: number;
+  subtotal: number;
+
+  addToCart: (
+    product: Product,
+    variant: ProductVariant,
+    options: ProductOptions
+  ) => void;
+
+  increaseQuantity: (variantId: string) => void;
+  decreaseQuantity: (variantId: string) => void;
+  removeFromCart: (variantId: string) => void;
+  clearCart: () => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const CART_STORAGE_KEY = "ssuxuluxe-cart-v2";
+
 export function CartProvider({ children }: { children: ReactNode }) {
-const [cart, setCart] = useState<CartItem[]>([]);
-const [isLoaded, setIsLoaded] = useState(false);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-useEffect(() => {
-try {
-const savedCart = localStorage.getItem("ssuxuluxe-cart");
+  // Load cart from localStorage
+  useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
 
-  if (savedCart) {
-    const parsedCart = JSON.parse(savedCart);
-    if (Array.isArray(parsedCart)) {
-      setCart(
-        parsedCart
-          .filter(
-            (item) =>
-              item.product &&
-              item.product.id &&
+      if (savedCart) {
+        const parsedCart = JSON.parse(savedCart);
+
+        if (Array.isArray(parsedCart)) {
+          const validCart = parsedCart.filter(
+            (item): item is CartItem =>
+              typeof item?.product?.id === "string" &&
+              typeof item?.variant?.id === "string" &&
               Number.isFinite(item.quantity) &&
               item.quantity > 0
-          )
-          .map((item) => ({
-            ...item,
-            selectedOptions: item.selectedOptions ?? {
-              length: "",
-              laceType: "",
-              density: "",
-              color: "",
-            },
-          }))
-      );
+          );
+
+          setCart(validCart);
+        }
+      }
+    } catch (error) {
+      console.error("Error loading cart:", error);
+      localStorage.removeItem(CART_STORAGE_KEY);
+    } finally {
+      setIsLoaded(true);
     }
-  }
-} catch (error) {
-  console.error("Error loading cart:", error);
-  localStorage.removeItem("ssuxuluxe-cart");
-} finally {
-  setIsLoaded(true);
-}
+  }, []);
 
-}, []);
+  // Save cart to localStorage
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    }
+  }, [cart, isLoaded]);
 
-useEffect(() => {
-if (isLoaded) {
-localStorage.setItem("ssuxuluxe-cart", JSON.stringify(cart));
-}
-}, [cart, isLoaded]);
+  // Add product variant to cart
+  const addToCart = (
+    product: Product,
+    variant: ProductVariant,
+    options: ProductOptions
+  ) => {
+    setCart((currentCart) => {
+      const existingItem = currentCart.find(
+        (item) => item.variant.id === variant.id
+      );
 
-const addToCart = (product: Product, options: ProductOptions) => {
-setCart((currentCart) => {
-const existingItem = currentCart.find(
-(item) =>
-item.product.id === product.id &&
-JSON.stringify(item.selectedOptions) === JSON.stringify(options)
-);
+      if (existingItem) {
+        return currentCart.map((item) =>
+          item.variant.id === variant.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
 
-  if (existingItem) {
-    return currentCart.map((item) =>
-      item.product.id === product.id &&
-      JSON.stringify(item.selectedOptions) === JSON.stringify(options)
-        ? { ...item, quantity: item.quantity + 1 }
-        : item
+      return [
+        ...currentCart,
+        {
+          product,
+          variant,
+          quantity: 1,
+          selectedOptions: options,
+        },
+      ];
+    });
+  };
+
+  // Increase quantity
+  const increaseQuantity = (variantId: string) => {
+    setCart((currentCart) =>
+      currentCart.map((item) =>
+        item.variant.id === variantId
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
     );
-  }
-  return [
-    ...currentCart,
-    {
-      product,
-      quantity: 1,
-      selectedOptions: options,
-    },
-  ];
-});
+  };
 
-};
+  // Decrease quantity
+  const decreaseQuantity = (variantId: string) => {
+    setCart((currentCart) =>
+      currentCart
+        .map((item) =>
+          item.variant.id === variantId
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
 
-const increaseQuantity = (productId: number, options: ProductOptions ) => {
-setCart((currentCart) =>
-currentCart.map((item) =>
-item.product.id === productId && JSON.stringify(item.selectedOptions) === JSON.stringify(options)
-? { ...item, quantity: item.quantity + 1 } : item)); };
+  // Remove item
+  const removeFromCart = (variantId: string) => {
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.variant.id !== variantId)
+    );
+  };
 
-const decreaseQuantity = (productId: number, options: ProductOptions ) => {
-setCart((currentCart) =>
-currentCart.map((item) =>
-item.product.id === productId && JSON.stringify(item.selectedOptions) === JSON.stringify(options)
-? { ...item, quantity: item.quantity - 1 }: item)
-.filter((item) => item.quantity > 0));};
+  // Clear cart
+  const clearCart = () => {
+    setCart([]);
+  };
 
-const removeFromCart = (
-productId: number,
-selectedOptions?: ProductOptions
-) => {
-setCart((currentCart) =>
-currentCart.filter(
-(item) =>
-item.product.id !== productId || (selectedOptions && JSON.stringify(item.selectedOptions) !== JSON.stringify(selectedOptions))));};
+  // Total number of items
+  const cartCount = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
-const clearCart = () => {
-setCart([]);
-};
+  // Calculate subtotal using actual variant prices
+  const subtotal = cart.reduce(
+    (total, item) => total + item.variant.price * item.quantity,
+    0
+  );
 
-const cartCount = cart.reduce(
-(total, item) => total + item.quantity,
-0
-);
-
-const subtotal = cart.reduce(
-(total, item) => total + item.product.price * item.quantity,
-0
-);
-
-return (
- <CartContext.Provider value={{cart,cartCount,subtotal,
-addToCart,increaseQuantity,decreaseQuantity,removeFromCart,clearCart,}}>
-{children}
-</CartContext.Provider>
-);
+  return (
+    <CartContext.Provider
+      value={{
+        cart,
+        cartCount,
+        subtotal,
+        addToCart,
+        increaseQuantity,
+        decreaseQuantity,
+        removeFromCart,
+        clearCart,
+      }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {
-const context = useContext(CartContext);
+  const context = useContext(CartContext);
 
-if (!context) {
-throw new Error("useCart must be used inside CartProvider");
-}
+  if (!context) {
+    throw new Error("useCart must be used inside CartProvider");
+  }
 
-return context;
+  return context;
 }

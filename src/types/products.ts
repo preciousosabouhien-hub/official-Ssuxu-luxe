@@ -1,5 +1,6 @@
 export interface ProductVariant {
   id: string;
+  product_id: string;
   sku: string;
   length: string | null;
   lace_type: string | null;

@@ -10,7 +10,9 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const firstVariant = product.product_variants[0];
 
-  const category = product.category?.name || product.hair_type || "Hair";
+  const category = product.category?.name || "Hair";
+
+  const type =  product.hair_type; 
 
   const image = firstVariant?.image_url;
 
@@ -31,7 +33,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
 
-          <span className="product-label">{category}</span>
+          <span className="product-label">{type}</span>
         </div>
       </Link>
 
