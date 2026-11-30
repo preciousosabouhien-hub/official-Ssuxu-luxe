@@ -1,29 +1,49 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import type { Product } from "@/types/products";
+import type { Product } from "@/types/product";
+import { useCart, type ProductOptions } from "@/context/CartContext";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const firstVariant = product.product_variants[0];
+  const { addToCart } = useCart();
+  const [added, setAdded] = useState(false);
 
-  const category = product.category?.name || "Hair";
+  const firstVariant = product.product_variants?.[0];
 
-  const type =  product.hair_type; 
+  const category =
+    product.category?.name || product.hair_type || "Hair";
 
   const image = firstVariant?.image_url;
-
   const price = firstVariant?.price ?? 0;
 
-  return (
+  const isAvailable = Boolean(
+    firstVariant &&
+      (firstVariant.stock_quantity > 0 || firstVariant.is_preorder)
+  );
+
+  const handleAddToCart = () => {
+    if (!firstVariant || !isAvailable) return;
+
+    const options: ProductOptions = {
+      length: firstVariant.length ?? "",
+      laceType: firstVariant.lace_type ?? "",
+      density: firstVariant.density ?? "",
+      color: firstVariant.color ?? "",
+    };
+
+    addToCart(product, firstVariant, options);
+
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
+  };
+ return (
     <article className="product-card">
-      <Link
-        href={`/products/${product.slug}`}
-        aria-label={product.name}
-      >
+      <Link href={`/products/${product.slug}`} aria-label={product.name}>
         <div className="product-image">
           {image ? (
             <img src={image} alt={product.name} />
@@ -33,7 +53,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
 
-          <span className="product-label">{type}</span>
+          <span className="product-label">{category}</span>
         </div>
       </Link>
 
@@ -50,11 +70,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <p className="product-price">
-          {firstVariant ? `$${price.toFixed(2)}` : "Unavailable"}
+          {firstVariant ? `$${Number(price).toFixed(2)}` : "Unavailable"}
         </p>
       </div>
-
-      <div className="product-actions">
+            <div className="product-actions">
         <Link
           href={`/products/${product.slug}`}
           className="details-button"
@@ -62,12 +81,22 @@ export default function ProductCard({ product }: ProductCardProps) {
           View Details
         </Link>
 
-        <Link
-          href={`/products/${product.slug}`}
+        <button
+          type="button"
           className="add-button"
+          onClick={handleAddToCart}
+          disabled={!isAvailable}
         >
-          Choose Options <span>+</span>
-        </Link>
+          {!firstVariant
+            ? "Unavailable"
+            : !isAvailable
+              ? "Out of Stock"
+              : added
+                ? "Added to Cart ✓"
+                : firstVariant.is_preorder
+                  ? "Pre-order Now"
+                  : "Add to Cart"}
+        </button>
       </div>
     </article>
   );
