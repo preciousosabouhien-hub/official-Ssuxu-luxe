@@ -10,6 +10,8 @@ export default function CheckoutPage() {
   const router = useRouter();
 
   const [shippingMethod, setShippingMethod] = useState("standard");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const formatPrice = (price: number) =>
     `$${Number(price).toLocaleString("en-US", {
@@ -17,62 +19,109 @@ export default function CheckoutPage() {
       maximumFractionDigits: 2,
     })}`;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (cart.length === 0) return;
+    if (cart.length === 0 || isSubmitting) return;
 
-    const formData = new FormData(event.currentTarget);
+    setIsSubmitting(true);
+    setErrorMessage("");
 
-    const order = {
-      orderNumber: `SSX-${Date.now().toString().slice(-8)}`,
+    try {
+      const formData = new FormData(event.currentTarget);
 
-      customer: {
-        firstName: String(formData.get("firstName") || ""),
-        lastName: String(formData.get("lastName") || ""),
-        email: String(formData.get("email") || ""),
-        phone: String(formData.get("phone") || ""),
-      },
+      const customer = {
+        firstName: String(formData.get("firstName") || "").trim(),
+        lastName: String(formData.get("lastName") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        phone: String(formData.get("phone") || "").trim(),
+      };
 
-      shippingAddress: {
-        address: String(formData.get("address") || ""),
-        city: String(formData.get("city") || ""),
-        state: String(formData.get("state") || ""),
-        country: String(formData.get("country") || ""),
-        postalCode: String(formData.get("postalCode") || ""),
-      },
+      const shippingAddress = {
+        address: String(formData.get("address") || "").trim(),
+        city: String(formData.get("city") || "").trim(),
+        state: String(formData.get("state") || "").trim(),
+        country: String(formData.get("country") || "").trim(),
+        postalCode: String(formData.get("postalCode") || "").trim(),
+      };
 
-      shippingMethod,
-
-      items: cart.map((item) => ({
+      // Send only product IDs, variant IDs and quantities.
+      // Supabase will calculate the actual prices.
+      const items = cart.map((item) => ({
         productId: item.product.id,
         variantId: item.variant.id,
-        variantSku: item.variant.sku,
-        name: item.product.name,
-        image: item.variant.image_url,
-        price: item.variant.price,
         quantity: item.quantity,
-        lineTotal: item.variant.price * item.quantity,
-        selectedOptions: item.selectedOptions,
-      })),
+      }));
 
-      subtotal,
-      shippingFee: 0,
-      total: subtotal,
-      currency: "USD",
-      paymentStatus: "pending",
-      orderStatus: "pending",
-      createdAt: new Date().toISOString(),
-    };
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          customer,
+          shippingAddress,
+          shippingMethod,
+          items,
+        }),
+      });
 
-    sessionStorage.setItem(
-      "ssuxuluxe-last-order",
-      JSON.stringify(order)
-    );
+      const result = await response.json();
 
-    clearCart();
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to place your order. Please try again."
+        );
+      }
 
-    router.push("/order-success");
+      if (!result.success || !result.orderId || !result.orderNumber) {
+        throw new Error("We couldn't confirm your order. Please try again.");
+      }
+
+      // Prepare the confirmation details using the returned database order.
+      const order = {
+        orderId: result.orderId,
+        orderNumber: result.orderNumber,
+
+        customer,
+
+        shippingAddress,
+
+        shippingMethod,
+
+        items: cart.map((item) => ({
+          id: item.variant.id,
+          name: item.product.name,
+          image: item.variant.image_url || "",
+          price: Number(item.variant.price),
+          quantity: item.quantity,
+          selectedOptions: item.selectedOptions,
+        })),
+
+        subtotal: Number(result.subtotal),
+        total: Number(result.subtotal),
+      };
+
+      // Save confirmation details before clearing the cart.
+      sessionStorage.setItem(
+        "ssuxuluxe-last-order",
+        JSON.stringify(order)
+      );
+
+      clearCart();
+
+      router.push("/order-success");
+    } catch (error) {
+      console.error("Checkout error:", error);
+
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+
+      setIsSubmitting(false);
+    }
   };
 
   if (cart.length === 0) {
@@ -347,8 +396,18 @@ export default function CheckoutPage() {
             <strong>{formatPrice(subtotal)}</strong>
           </div>
 
-          <button type="submit" className="place-order-button">
-            Place Order
+          {errorMessage && (
+            <p className="checkout-error" role="alert">
+              {errorMessage}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="place-order-button"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Processing Order..." : "Place Order"}
           </button>
 
           <p className="checkout-disclaimer">

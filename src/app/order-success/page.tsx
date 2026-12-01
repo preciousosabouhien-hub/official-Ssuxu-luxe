@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 interface OrderItem {
-  id: number;
+  id: string;
   name: string;
   image: string;
   price: number;
@@ -19,6 +19,7 @@ interface OrderItem {
 }
 
 interface Order {
+  orderId: string;
   orderNumber: string;
   customer: {
     firstName: string;
@@ -35,6 +36,7 @@ interface Order {
   shippingMethod: string;
   items: OrderItem[];
   subtotal: number;
+  total: number;
 }
 
 export default function OrderSuccessPage() {
@@ -47,7 +49,8 @@ export default function OrderSuccessPage() {
     if (savedOrder) {
       try {
         setOrder(JSON.parse(savedOrder));
-      } catch {
+      } catch (error) {
+        console.error("Unable to read saved order:", error);
         setOrder(null);
       }
     }
@@ -56,7 +59,7 @@ export default function OrderSuccessPage() {
   }, []);
 
   const formatPrice = (price: number) =>
-    `$${price.toLocaleString("en-US", {
+    `$${Number(price).toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
@@ -83,7 +86,6 @@ export default function OrderSuccessPage() {
   return (
     <main className="order-success-page">
       <div className="order-success-container">
-
         <div className="success-icon">✓</div>
 
         <p className="eyebrow">SSUXULUXE HAIR</p>
@@ -92,7 +94,7 @@ export default function OrderSuccessPage() {
 
         <p className="success-message">
           Thank you for shopping with us, {order.customer.firstName}.
-          Your checkout details have been received.
+          Your order has been successfully received.
         </p>
 
         <div className="order-reference">
@@ -104,21 +106,41 @@ export default function OrderSuccessPage() {
           <h2>Order Details</h2>
 
           {order.items.map((item, index) => (
-            <div className="confirmation-item" key={`${item.id}-${index}`}>
-              <Image
-                src={item.image}
-                alt={item.name}
-                width={85}
-                height={100}
-              />
+            <div
+              className="confirmation-item"
+              key={`${item.id}-${index}`}
+            >
+              {item.image ? (
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  width={85}
+                  height={100}
+                />
+              ) : (
+                <div className="confirmation-image-placeholder">
+                  Image unavailable
+                </div>
+              )}
 
               <div className="confirmation-item-info">
                 <h3>{item.name}</h3>
 
-                <p>Length: {item.selectedOptions.length || "Not selected"}</p>
-                <p>Lace: {item.selectedOptions.laceType || "Not selected"}</p>
-                <p>Density: {item.selectedOptions.density || "Not selected"}</p>
-                <p>Color: {item.selectedOptions.color || "Not selected"}</p>
+                <p>
+                  Length: {item.selectedOptions.length || "Not specified"}
+                </p>
+
+                <p>
+                  Lace: {item.selectedOptions.laceType || "Not specified"}
+                </p>
+
+                <p>
+                  Density: {item.selectedOptions.density || "Not specified"}
+                </p>
+
+                <p>
+                  Color: {item.selectedOptions.color || "Not specified"}
+                </p>
 
                 <p>Quantity: {item.quantity}</p>
 
@@ -141,7 +163,7 @@ export default function OrderSuccessPage() {
 
           <div className="confirmation-total grand-total">
             <span>Order Total</span>
-            <strong>{formatPrice(order.subtotal)}</strong>
+            <strong>{formatPrice(order.total)}</strong>
           </div>
         </section>
 
@@ -162,24 +184,26 @@ export default function OrderSuccessPage() {
           <h2>Delivery Address</h2>
 
           <p>{order.shippingAddress.address}</p>
+
           <p>
             {order.shippingAddress.city},{" "}
             {order.shippingAddress.state}
           </p>
+
           <p>{order.shippingAddress.postalCode}</p>
+
           <p>{order.shippingAddress.country}</p>
         </section>
 
         <div className="confirmation-notice">
-          This is a frontend demonstration. Your order has not yet been
-          submitted to a live order-management system, and no payment
-          has been processed.
+          Your order has been saved successfully. Payment has not yet
+          been processed. We will provide further updates as your order
+          progresses.
         </div>
 
         <Link href="/shop" className="order-home-button">
           Continue Shopping
         </Link>
-
       </div>
     </main>
   );
