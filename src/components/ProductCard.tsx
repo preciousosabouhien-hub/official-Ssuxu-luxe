@@ -78,7 +78,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           href={`/products/${product.slug}`}
           className="details-button"
         >
-          View Details
+          Product options
         </Link>
 
         <button
