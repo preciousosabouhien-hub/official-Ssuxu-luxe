@@ -16,7 +16,352 @@ function escapeHtml(value: string){
     return entities[char];
   });
 }
+function customerOrderEmail({
+  customerName,
+  orderNumber,
+  subtotal,
+  address,
+}: {
+  customerName: string;
+  orderNumber: string;
+  subtotal: string;
+  address: string;
+}) {
+  return `
+    <div style="
+      background-color: #FAF8F4;
+      padding: 40px 15px;
+      font-family: Arial, sans-serif;
+      color: #3D2920;
+    ">
 
+      <div style="
+        max-width: 600px;
+        margin: auto;
+        background: #FFFFFF;
+        border: 1px solid #EAE3DB;
+      ">
+
+        <div style="
+          background: #3D2920;
+          padding: 35px 20px;
+          text-align: center;
+        ">
+          <h1 style="
+            color: #FAF8F4;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            letter-spacing: 2px;
+            margin: 0;
+          ">
+            SSUXULUXE HAIR
+          </h1>
+
+          <p style="
+            color: #D8C5B4;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 0;
+          ">
+            LUXURY IN EVERY STRAND
+          </p>
+        </div>
+
+        <div style="padding: 40px 30px;">
+
+          <p style="
+            color: #98765B;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-align: center;
+          ">
+            ORDER CONFIRMATION
+          </p>
+
+          <h2 style="
+            font-family: Georgia, serif;
+            font-size: 29px;
+            font-weight: normal;
+            text-align: center;
+            margin: 15px 0;
+          ">
+            Thank You For Your Order!
+          </h2>
+
+          <p style="
+            text-align: center;
+            color: #76685F;
+            line-height: 1.8;
+            font-size: 14px;
+          ">
+            Hello ${customerName},<br />
+            We're delighted you've chosen Ssuxuluxe Hair.
+            Your order has been successfully received.
+          </p>
+
+          <div style="
+            background: #FAF8F4;
+            padding: 22px;
+            margin: 30px 0;
+            text-align: center;
+          ">
+            <p style="
+              font-size: 11px;
+              color: #98765B;
+              letter-spacing: 1px;
+            ">
+              YOUR ORDER NUMBER
+            </p>
+
+            <h3 style="
+              font-family: Georgia, serif;
+              font-size: 22px;
+              margin: 8px 0;
+            ">
+              ${orderNumber}
+            </h3>
+
+            <p style="
+              margin-bottom: 0;
+              font-size: 14px;
+            ">
+              Order Total: <strong>$${subtotal} USD</strong>
+            </p>
+          </div>
+
+          <h3 style="
+            font-family: Georgia, serif;
+            font-size: 19px;
+            font-weight: normal;
+          ">
+            Shipping Information
+          </h3>
+
+          <p style="
+            color: #76685F;
+            font-size: 14px;
+            line-height: 1.8;
+          ">
+            ${address}
+          </p>
+
+          <p style="
+            color: #76685F;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 30px;
+          ">
+            We'll keep you updated as your order moves
+            through processing and shipping.
+          </p>
+
+          <p style="
+            color: #3D2920;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            margin-top: 30px;
+          ">
+            With love,<br />
+            Ssuxuluxe Hair
+          </p>
+
+        </div>
+
+        <div style="
+          background: #FAF8F4;
+          padding: 25px;
+          text-align: center;
+          border-top: 1px solid #EAE3DB;
+        ">
+          <p style="
+            color: #98765B;
+            font-size: 12px;
+            letter-spacing: 1px;
+          ">
+            SSUXULUXE HAIR
+          </p>
+
+          <p style="
+            color: #76685F;
+            font-size: 12px;
+          ">
+            Luxury in every strand.
+          </p>
+
+          <p style="
+            font-size: 11px;
+            color: #A3988E;
+          ">
+            © ${new Date().getFullYear()} Ssuxuluxe Hair.
+            All rights reserved.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+function adminOrderEmail({
+  customerName,
+  customerEmail,
+  customerPhone,
+  orderNumber,
+  subtotal,
+  address,
+  shippingMethod,
+}: {
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  orderNumber: string;
+  subtotal: string;
+  address: string;
+  shippingMethod: string;
+}) {
+  return `
+    <div style="
+      background: #FAF8F4;
+      padding: 40px 15px;
+      font-family: Arial, sans-serif;
+      color: #3D2920;
+    ">
+      <div style="
+        max-width: 600px;
+        margin: auto;
+        background: #FFFFFF;
+        border: 1px solid #EAE3DB;
+      ">
+
+        <div style="
+          background: #3D2920;
+          padding: 30px;
+          text-align: center;
+        ">
+          <h1 style="
+            color: #FAF8F4;
+            font-family: Georgia, serif;
+            letter-spacing: 2px;
+            font-size: 25px;
+            margin: 0;
+          ">
+            SSUXULUXE HAIR
+          </h1>
+
+          <p style="
+            color: #D8C5B4;
+            font-size: 11px;
+            letter-spacing: 2px;
+          ">
+            ADMINISTRATION NOTIFICATION
+          </p>
+        </div>
+
+        <div style="padding: 35px 30px;">
+
+          <p style="
+            color: #98765B;
+            font-size: 12px;
+            letter-spacing: 2px;
+          ">
+            NEW ORDER RECEIVED
+          </p>
+
+          <h2 style="
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: normal;
+          ">
+            A new order has arrived.
+          </h2>
+
+          <div style="
+            background: #FAF8F4;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #98765B;
+          ">
+            <p style="font-size: 12px; color: #98765B;">
+              ORDER NUMBER
+            </p>
+
+            <h2 style="
+              font-family: Georgia, serif;
+              margin: 5px 0;
+            ">
+              ${orderNumber}
+            </h2>
+
+            <p style="margin-bottom: 0;">
+              Order Total: <strong>$${subtotal} USD</strong>
+            </p>
+          </div>
+
+          <h3 style="font-family: Georgia, serif;">
+            Customer Details
+          </h3>
+
+          <p style="font-size: 14px; line-height: 1.9; color: #76685F;">
+            <strong>Name:</strong> ${customerName}<br />
+            <strong>Email:</strong> ${customerEmail}<br />
+            <strong>Phone:</strong> ${customerPhone}
+          </p>
+
+          <hr style="border: none; border-top: 1px solid #EAE3DB; margin: 25px 0;" />
+
+          <h3 style="font-family: Georgia, serif;">
+            Shipping Details
+          </h3>
+
+          <p style="font-size: 14px; line-height: 1.9; color: #76685F;">
+            <strong>Address:</strong><br />
+            ${address}<br /><br />
+
+            <strong>Shipping Method:</strong>
+            ${shippingMethod}
+          </p>
+
+          <div style="text-align: center; margin-top: 35px;">
+            <a
+              href="https://admin.ssusuluxe.org/"
+              style="
+                display: inline-block;
+                background: #3D2920;
+                color: #FFFFFF;
+                padding: 15px 28px;
+                text-decoration: none;
+                font-size: 13px;
+                letter-spacing: 1px;
+              "
+            >
+              VIEW ADMIN DASHBOARD
+            </a>
+          </div>
+
+        </div>
+
+        <div style="
+          background: #FAF8F4;
+          padding: 22px;
+          text-align: center;
+          border-top: 1px solid #EAE3DB;
+        ">
+          <p style="
+            color: #98765B;
+            font-size: 12px;
+            letter-spacing: 1px;
+          ">
+            SSUXULUXE HAIR
+          </p>
+
+          <p style="font-size: 11px; color: #A3988E;">
+            Internal order notification.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -80,22 +425,12 @@ if (data?.success && data?.orderId && data?.orderNumber) {
       from: "Ssuxuluxe Hair <orders@ssusuluxe.org>",
       to: customer.email,
       subject: `Order Confirmation - ${data.orderNumber}`,
-      html: `
-        <h2>Thank you for shopping with Ssuxuluxe Hair!</h2>
-
-        <p>Hello ${customerName},</p>
-
-        <p>Your order has been successfully received.</p>
-
-        <h3>Order Details</h3>
-
-        <p><strong>Order Number:</strong> ${orderNumber}</p>
-        <p><strong>Order Total:</strong> $${subtotal}</p>
-
-        <p>We will keep you updated as your order is processed.</p>
-
-        <p>Thank you for choosing Ssuxuluxe Hair.</p>
-      `,
+      html: customerOrderEmail({
+        customerName,
+        orderNumber,
+        subtotal,
+        address,
+      }),
     }),
 
     // Admin notification
@@ -103,27 +438,15 @@ if (data?.success && data?.orderId && data?.orderNumber) {
       from: "Ssuxuluxe Hair <orders@ssusuluxe.org>",
       to: process.env.ADMIN_NOTIFICATION_EMAIL!,
       subject: `New Order Received - ${data.orderNumber}`,
-      html: `
-        <h2>New Order Received!</h2>
-
-        <p><strong>Order Number:</strong> ${orderNumber}</p>
-
-        <h3>Customer Information</h3>
-
-        <p><strong>Name:</strong> ${customerName}</p>
-        <p><strong>Email:</strong> ${customerEmail}</p>
-        <p><strong>Phone:</strong> ${escapeHtml(customer.phone || "Not provided")}</p>
-
-        <h3>Shipping Information</h3>
-
-        <p>${address}</p>
-
-        <p><strong>Shipping Method:</strong> ${escapeHtml(shippingMethod)}</p>
-
-        <h3>Order Total</h3>
-
-        <p>$${subtotal} USD</p>
-      `,
+      html: adminOrderEmail({
+        customerName,
+        customerEmail,
+        customerPhone: escapeHtml(customer.phone || "Not provided"),
+        orderNumber,
+        subtotal,
+        address,
+        shippingMethod:escapeHtml(shippingMethod),
+      }),
     }),
   ]);
 
