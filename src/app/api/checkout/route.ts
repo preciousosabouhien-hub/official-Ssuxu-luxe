@@ -299,7 +299,7 @@ function adminOrderEmail({
               ${orderNumber}
             </h2>
 
-            <p style="margin-bottom: 0;">
+            <p style="margin-bottom: 0;color:#000">
               Order Total: <strong>$${subtotal} USD</strong>
             </p>
           </div>
