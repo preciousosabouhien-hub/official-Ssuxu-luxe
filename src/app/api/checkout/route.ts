@@ -29,26 +29,30 @@ function customerOrderEmail({
 }) {
   return `
     <div style="
-      background-color: #FAF8F4;
+      background-color: #f7a3f78e;
       padding: 40px 15px;
       font-family: Arial, sans-serif;
-      color: #3D2920;
+      color: #d31f97;
+      border-radius:10px;
     ">
 
       <div style="
         max-width: 600px;
         margin: auto;
-        background: #FFFFFF;
+        background: #000000;
         border: 1px solid #EAE3DB;
+        border-radius:10px;
       ">
 
         <div style="
-          background: #3D2920;
+          background: #ce95ced2;
           padding: 35px 20px;
           text-align: center;
+          border-top-left-radius:10px;
+          border-top-right-radius:10px;
         ">
           <h1 style="
-            color: #FAF8F4;
+            color: #000000;
             font-family: Georgia, serif;
             font-size: 27px;
             letter-spacing: 2px;
@@ -58,7 +62,7 @@ function customerOrderEmail({
           </h1>
 
           <p style="
-            color: #D8C5B4;
+            color:#fff;
             font-size: 11px;
             letter-spacing: 3px;
             margin-bottom: 0;
@@ -70,7 +74,7 @@ function customerOrderEmail({
         <div style="padding: 40px 30px;">
 
           <p style="
-            color: #98765B;
+            color: #ce95ced2;
             font-size: 12px;
             letter-spacing: 2px;
             text-align: center;
@@ -90,7 +94,7 @@ function customerOrderEmail({
 
           <p style="
             text-align: center;
-            color: #76685F;
+            color: #fff;
             line-height: 1.8;
             font-size: 14px;
           ">
@@ -104,10 +108,11 @@ function customerOrderEmail({
             padding: 22px;
             margin: 30px 0;
             text-align: center;
+            border-radius:10px;
           ">
             <p style="
               font-size: 11px;
-              color: #98765B;
+              color: #000000;
               letter-spacing: 1px;
             ">
               YOUR ORDER NUMBER
@@ -138,7 +143,7 @@ function customerOrderEmail({
           </h3>
 
           <p style="
-            color: #76685F;
+            color: #fff;
             font-size: 14px;
             line-height: 1.8;
           ">
@@ -146,7 +151,7 @@ function customerOrderEmail({
           </p>
 
           <p style="
-            color: #76685F;
+            color: #ce95ced2;
             font-size: 14px;
             line-height: 1.8;
             margin-top: 30px;
@@ -156,7 +161,7 @@ function customerOrderEmail({
           </p>
 
           <p style="
-            color: #3D2920;
+            color: #d31f97;
             font-family: Georgia, serif;
             font-size: 17px;
             margin-top: 30px;
@@ -164,17 +169,17 @@ function customerOrderEmail({
             With love,<br />
             Ssuxuluxe Hair
           </p>
-
-        </div>
-
-        <div style="
-          background: #FAF8F4;
+          </div>
+           <div style="
+          background: #ce95ced2;
           padding: 25px;
           text-align: center;
           border-top: 1px solid #EAE3DB;
+          border-bottom-right-radius: 10px;
+          border-bottom-left-radius: 10px;
         ">
           <p style="
-            color: #98765B;
+            color: #000000;
             font-size: 12px;
             letter-spacing: 1px;
           ">
@@ -182,21 +187,20 @@ function customerOrderEmail({
           </p>
 
           <p style="
-            color: #76685F;
+            color: #ffffff;
             font-size: 12px;
           ">
             Luxury in every strand.
           </p>
-
+          
           <p style="
             font-size: 11px;
-            color: #A3988E;
+            color: #000000;
           ">
             © ${new Date().getFullYear()} Ssuxuluxe Hair.
             All rights reserved.
           </p>
         </div>
-
       </div>
     </div>
   `;
@@ -218,27 +222,30 @@ function adminOrderEmail({
   address: string;
   shippingMethod: string;
 }) {
-  return `
-    <div style="
-      background: #FAF8F4;
+  return `<div style="
+      background: #563357d3;
       padding: 40px 15px;
+      border-radius:10px;
       font-family: Arial, sans-serif;
-      color: #3D2920;
+      color: #f9eefa;
     ">
       <div style="
         max-width: 600px;
         margin: auto;
-        background: #FFFFFF;
+        background: #800291;
         border: 1px solid #EAE3DB;
+        border-radius:10px;
       ">
 
         <div style="
-          background: #3D2920;
+          background: #000000;
           padding: 30px;
           text-align: center;
+          border-top-right-radius:10px;
+          border-top-left-radius:10px;
         ">
           <h1 style="
-            color: #FAF8F4;
+            color: #cb81ce;
             font-family: Georgia, serif;
             letter-spacing: 2px;
             font-size: 25px;
@@ -248,7 +255,7 @@ function adminOrderEmail({
           </h1>
 
           <p style="
-            color: #D8C5B4;
+            color: #fff;
             font-size: 11px;
             letter-spacing: 2px;
           ">
@@ -259,7 +266,7 @@ function adminOrderEmail({
         <div style="padding: 35px 30px;">
 
           <p style="
-            color: #98765B;
+            color: #fffaf5;
             font-size: 12px;
             letter-spacing: 2px;
           ">
@@ -268,7 +275,7 @@ function adminOrderEmail({
 
           <h2 style="
             font-family: Georgia, serif;
-            font-size: 27px;
+            font-size: 23px;
             font-weight: normal;
           ">
             A new order has arrived.
@@ -278,15 +285,16 @@ function adminOrderEmail({
             background: #FAF8F4;
             padding: 20px;
             margin: 25px 0;
-            border-left: 4px solid #98765B;
+            border-left: 4px solid #ebc002;
           ">
-            <p style="font-size: 12px; color: #98765B;">
+            <p style="font-size: 12px; color: #ebc002;">
               ORDER NUMBER
             </p>
 
             <h2 style="
               font-family: Georgia, serif;
               margin: 5px 0;
+              color:#000;
             ">
               ${orderNumber}
             </h2>
@@ -300,7 +308,7 @@ function adminOrderEmail({
             Customer Details
           </h3>
 
-          <p style="font-size: 14px; line-height: 1.9; color: #76685F;">
+          <p style="font-size: 14px; line-height: 1.9; color: #000000;">
             <strong>Name:</strong> ${customerName}<br />
             <strong>Email:</strong> ${customerEmail}<br />
             <strong>Phone:</strong> ${customerPhone}
@@ -312,7 +320,7 @@ function adminOrderEmail({
             Shipping Details
           </h3>
 
-          <p style="font-size: 14px; line-height: 1.9; color: #76685F;">
+          <p style="font-size: 14px; line-height: 1.9; color: #000000;">
             <strong>Address:</strong><br />
             ${address}<br /><br />
 
@@ -325,7 +333,8 @@ function adminOrderEmail({
               href="https://admin.ssusuluxe.org/"
               style="
                 display: inline-block;
-                background: #3D2920;
+                background: #000000;
+                border-radius:10px;
                 color: #FFFFFF;
                 padding: 15px 28px;
                 text-decoration: none;
@@ -340,20 +349,22 @@ function adminOrderEmail({
         </div>
 
         <div style="
-          background: #FAF8F4;
+          background: #000000;
           padding: 22px;
           text-align: center;
           border-top: 1px solid #EAE3DB;
+          border-bottom-left-radius: 10px;
+          border-bottom-right-radius: 10px;
         ">
           <p style="
-            color: #98765B;
+            color: #cb81ce;
             font-size: 12px;
             letter-spacing: 1px;
           ">
             SSUXULUXE HAIR
           </p>
 
-          <p style="font-size: 11px; color: #A3988E;">
+          <p style="font-size: 11px; color: #ffffff;">
             Internal order notification.
           </p>
         </div>
