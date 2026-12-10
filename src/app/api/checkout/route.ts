@@ -28,11 +28,10 @@ function customerOrderEmail({
   address: string;
 }) {
   return `
-    <div style="
-      background-color: #f7a3f78e;
+        <div style="
       padding: 40px 15px;
       font-family: Arial, sans-serif;
-      color: #d31f97;
+      color: #ff0697;
       border-radius:10px;
     ">
 
@@ -41,18 +40,19 @@ function customerOrderEmail({
         margin: auto;
         background: #000000;
         border: 1px solid #EAE3DB;
+        box-shadow: 0 10px 40px #ff0697f5;
         border-radius:10px;
       ">
 
         <div style="
-          background: #ce95ced2;
+          background: #ff0697;
           padding: 35px 20px;
           text-align: center;
           border-top-left-radius:10px;
           border-top-right-radius:10px;
         ">
           <h1 style="
-            color: #000000;
+            color: #ffffff;
             font-family: Georgia, serif;
             font-size: 27px;
             letter-spacing: 2px;
@@ -144,7 +144,7 @@ function customerOrderEmail({
 
           <p style="
             color: #fff;
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.8;
           ">
             ${address}
@@ -152,7 +152,7 @@ function customerOrderEmail({
 
           <p style="
             color: #ce95ced2;
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.8;
             margin-top: 30px;
           ">
@@ -163,15 +163,26 @@ function customerOrderEmail({
           <p style="
             color: #d31f97;
             font-family: Georgia, serif;
-            font-size: 17px;
+            font-size: 14px;
             margin-top: 30px;
           ">
             With love,<br />
             Ssuxuluxe Hair
           </p>
+                <p style="
+            color: #ffffff;
+            font-family: Georgia, serif;
+            font-size: 10px;
+            margin-top: 40px;
+             text-align: center;
+             word-spacing: 2;
+          ">
+            This is an automated message, so please don't reply to it.<br />
+            
+          </p>
           </div>
            <div style="
-          background: #ce95ced2;
+          background: #ff0697;
           padding: 25px;
           text-align: center;
           border-top: 1px solid #EAE3DB;
@@ -185,7 +196,7 @@ function customerOrderEmail({
           ">
             SSUXULUXE HAIR
           </p>
-
+      
           <p style="
             color: #ffffff;
             font-size: 12px;
@@ -223,7 +234,6 @@ function adminOrderEmail({
   shippingMethod: string;
 }) {
   return `<div style="
-      background: #563357d3;
       padding: 40px 15px;
       border-radius:10px;
       font-family: Arial, sans-serif;
@@ -233,6 +243,7 @@ function adminOrderEmail({
         max-width: 600px;
         margin: auto;
         background: #800291;
+        box-shadow: 0 10px 40px #800291;
         border: 1px solid #EAE3DB;
         border-radius:10px;
       ">
@@ -285,9 +296,9 @@ function adminOrderEmail({
             background: #FAF8F4;
             padding: 20px;
             margin: 25px 0;
-            border-left: 4px solid #ebc002;
+            border-left: 4px solid #fbff02;
           ">
-            <p style="font-size: 12px; color: #ebc002;">
+            <p style="font-size: 12px; color: #fbff02">
               ORDER NUMBER
             </p>
 
@@ -299,7 +310,7 @@ function adminOrderEmail({
               ${orderNumber}
             </h2>
 
-            <p style="margin-bottom: 0;color:#000">
+            <p style="margin-bottom: 0;color:#000;">
               Order Total: <strong>$${subtotal} USD</strong>
             </p>
           </div>

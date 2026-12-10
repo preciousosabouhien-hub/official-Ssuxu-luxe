@@ -50,36 +50,49 @@ function statusEmail(
   message: string
 ) {
   return `
-    <div style="background:#FAF8F4;padding:40px 15px;font-family:Arial,sans-serif;color:#3D2920;">
-      <div style="max-width:600px;margin:auto;background:#ffffff;padding:40px 30px;border:1px solid #eee5dc;">
+     <div style="background:#FAF8F4;padding:40px 15px;
+     font-family:Arial,sans-serif;color: #ff0697;">
+      <div style="max-width:600px;margin:auto;
+      background:#000000;padding:40px 30px;
+      box-shadow: 0 10px 40px #ff0697f5;
+      border:1px solid #ffffff;
+      border-radius:10px;">
 
-        <div style="text-align:center;border-bottom:1px solid #eee5dc;padding-bottom:25px;">
-          <h1 style="font-family:Georgia,serif;letter-spacing:3px;font-size:25px;margin:0;">
+        <div style="text-align:center;
+        border-bottom:1px solid #ffffff;padding-bottom:25px;">
+          <h1 style="font-family:Georgia,serif;
+          letter-spacing:3px;font-size:25px;margin:0;">
             SSUXULUXE HAIR
           </h1>
 
-          <p style="font-size:10px;letter-spacing:3px;color:#98765B;">
+          <p style="font-size:10px;letter-spacing:3px;
+          color:#ffffff;">
             LUXURY IN EVERY STRAND
           </p>
         </div>
 
         <div style="padding:35px 0;text-align:center;">
 
-          <p style="font-size:11px;letter-spacing:2px;color:#98765B;">
+          <p style="font-size:11px;letter-spacing:2px;
+          color:#ce95ced2;">
             ORDER UPDATE
           </p>
 
-          <h2 style="font-family:Georgia,serif;font-size:27px;font-weight:normal;">
+          <h2 style="font-family:Georgia,serif;
+          font-size:27px;font-weight:normal;">
             ${heading}
           </h2>
 
-          <p style="font-size:14px;line-height:1.8;color:#66564d;">
+          <p style="font-size:14px;line-height:1.8;
+          color:#ce95ced2;">
             Dear ${customerName},<br /><br />
             ${message}
           </p>
 
-          <div style="background:#FAF8F4;padding:20px;margin-top:25px;">
-            <p style="font-size:11px;color:#98765B;letter-spacing:1px;">
+          <div style="background:#FAF8F4;
+          padding:20px;margin-top:25px;">
+            <p style="font-size:11px;
+            color:#000000;letter-spacing:1px;">
               ORDER NUMBER
             </p>
 
@@ -88,13 +101,14 @@ function statusEmail(
 
         </div>
 
-        <div style="text-align:center;border-top:1px solid #eee5dc;padding-top:20px;">
+        <div style="text-align:center;
+        border-top:1px solid #ffffff;padding-top:20px;">
 
-          <p style="font-size:12px;color:#98765B;">
+          <p style="font-size:12px;color:#ce95ced2;">
             Thank you for shopping with Ssuxuluxe Hair.
           </p>
 
-          <p style="font-size:11px;color:#999;">
+          <p style="font-size:11px;color:#ffffff;">
             Luxury in every strand.
           </p>
 
