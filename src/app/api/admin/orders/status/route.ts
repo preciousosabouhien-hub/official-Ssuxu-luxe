@@ -151,6 +151,16 @@ export async function POST(request: Request) {
         { status: 401, headers }
       );
     }
+// Verify administrator role.
+const { data: profile, error: profileError } = await supabase
+  .from("profiles")
+  .select("role")
+  .eq("id", user.id)
+  .maybeSingle();
 
-    // Verify administrator role.
-    const { data: profile }
+if (profileError || profile?.role !== "admin") {
+  return NextResponse.json(
+    { error: "Administrator access required." },
+    { status: 403, headers }
+  );
+}
