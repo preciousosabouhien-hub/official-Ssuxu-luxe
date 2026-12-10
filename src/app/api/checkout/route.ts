@@ -447,7 +447,11 @@ if (data?.success && data?.orderId && data?.orderNumber) {
     // Admin notification
     resend.emails.send({
       from: "Ssuxuluxe Hair <orders@ssusuluxe.org>",
-      to: process.env.ADMIN_NOTIFICATION_EMAIL!,
+      to: (process.env.ADMIN_NOTIFICATION_EMAIL || "")
+          .split(",")
+          .map((email) => email.trim())
+          .filter(Boolean),
+          
       subject: `New Order Received - ${data.orderNumber}`,
       html: adminOrderEmail({
         customerName,
