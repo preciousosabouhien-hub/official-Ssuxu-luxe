@@ -196,11 +196,11 @@ const supabase = createClient(
     }
 
     const validOrderStatuses = [
-      "Pending",
-      "Processing",
-      "Shipped",
-      "Delivered",
-      "Cancelled",
+      "pending",
+      "processing",
+      "shipped",
+      "delivered",
+      "cancelled",
     ];
 
     const validShippingStatuses = [
@@ -329,7 +329,7 @@ const supabase = createClient(
     let heading = "";
     let message = "";
 
-    if (statusType === "order" && status === "Processing") {
+    if (statusType === "order" && status === "processing") {
       heading = "Your Order Is Being Prepared";
 
       message =
