@@ -136,17 +136,21 @@ export async function POST(request: Request) {
     if (!supabaseUrl || !supabaseAnonKey) {
       throw new Error("Supabase environment variables are missing.");
     }
-
-    const supabase = createClient(
-      supabaseUrl,
-      supabaseAnonKey,
-      {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-        },
-      }
-    );
+const supabase = createClient(
+  supabaseUrl,
+  supabaseAnonKey,
+  {
+    global: {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    },
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  }
+);
 
     const {
       data: { user },
