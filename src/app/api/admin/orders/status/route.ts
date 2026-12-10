@@ -153,4 +153,4 @@ export async function POST(request: Request) {
     }
 
     // Verify administrator role.
-    const { data: profile
+    const { data: profile }
