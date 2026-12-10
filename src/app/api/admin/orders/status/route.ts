@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const allowedOrigins = [
   "https://admin.ssusuluxe.org",
   "http://localhost:5173",
@@ -44,6 +42,7 @@ function escapeHtml(value: string) {
   });
 }
 
+// Customer status email template
 function statusEmail(
   customerName: string,
   orderNumber: string,
@@ -58,12 +57,14 @@ function statusEmail(
           <h1 style="font-family:Georgia,serif;letter-spacing:3px;font-size:25px;margin:0;">
             SSUXULUXE HAIR
           </h1>
+
           <p style="font-size:10px;letter-spacing:3px;color:#98765B;">
             LUXURY IN EVERY STRAND
           </p>
         </div>
 
         <div style="padding:35px 0;text-align:center;">
+
           <p style="font-size:11px;letter-spacing:2px;color:#98765B;">
             ORDER UPDATE
           </p>
@@ -81,17 +82,22 @@ function statusEmail(
             <p style="font-size:11px;color:#98765B;letter-spacing:1px;">
               ORDER NUMBER
             </p>
+
             <strong>${orderNumber}</strong>
           </div>
+
         </div>
 
         <div style="text-align:center;border-top:1px solid #eee5dc;padding-top:20px;">
+
           <p style="font-size:12px;color:#98765B;">
             Thank you for shopping with Ssuxuluxe Hair.
           </p>
+
           <p style="font-size:11px;color:#999;">
             Luxury in every strand.
           </p>
+
         </div>
 
       </div>
@@ -104,7 +110,7 @@ export async function POST(request: Request) {
   const headers = corsHeaders(origin);
 
   try {
-    // Verify request origin.
+    // 1. Verify request origin
     if (!origin || !allowedOrigins.includes(origin)) {
       return NextResponse.json(
         { error: "Unauthorized origin." },
@@ -112,7 +118,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Verify administrator access token.
+    // 2. Verify administrator access token
     const authorization = request.headers.get("authorization");
 
     if (!authorization?.startsWith("Bearer ")) {
@@ -122,17 +128,19 @@ export async function POST(request: Request) {
       );
     }
 
-    const accessToken = authorization.replace("Bearer ", "");
+    const accessToken = authorization.slice(7);
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      throw new Error("Supabase environment variables are missing.");
+    }
 
     const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      supabaseUrl,
+      supabaseAnonKey,
       {
-        global: {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        },
         auth: {
           persistSession: false,
           autoRefreshToken: false,
@@ -151,16 +159,241 @@ export async function POST(request: Request) {
         { status: 401, headers }
       );
     }
-// Verify administrator role.
-const { data: profile, error: profileError } = await supabase
-  .from("profiles")
-  .select("role")
-  .eq("id", user.id)
-  .maybeSingle();
 
-if (profileError || profile?.role !== "admin") {
-  return NextResponse.json(
-    { error: "Administrator access required." },
-    { status: 403, headers }
-  );
+    // 3. Verify administrator role
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError || profile?.role !== "admin") {
+      return NextResponse.json(
+        { error: "Administrator access required." },
+        { status: 403, headers }
+      );
+    }
+
+    // 4. Validate request information
+    const body = await request.json();
+
+    const { orderId, statusType, status } = body;
+
+    if (
+      typeof orderId !== "string" ||
+      !orderId.trim() ||
+      typeof status !== "string" ||
+      !status
+    ) {
+      return NextResponse.json(
+        { error: "Missing order update information." },
+        { status: 400, headers }
+      );
+    }
+
+    const validOrderStatuses = [
+      "Pending",
+      "Processing",
+      "Shipped",
+      "Delivered",
+      "Cancelled",
+    ];
+
+    const validShippingStatuses = [
+      "Shipped",
+      "Delivered",
+    ];
+
+    if (
+      statusType === "order" &&
+      !validOrderStatuses.includes(status)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid order status." },
+        { status: 400, headers }
+      );
+    }
+
+    if (
+      statusType === "shipping" &&
+      !validShippingStatuses.includes(status)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid shipping status." },
+        { status: 400, headers }
+      );
+    }
+
+    if (statusType !== "order" && statusType !== "shipping") {
+      return NextResponse.json(
+        { error: "Invalid status type." },
+        { status: 400, headers }
+      );
+    }
+
+    // 5. Retrieve existing order
+    const { data: order, error: orderError } = await supabase
+      .from("orders")
+      .select(`
+        id,
+        order_number,
+        customer_email,
+        first_name,
+        last_name,
+        order_status,
+        shipping_status
+      `)
+      .eq("id", orderId)
+      .maybeSingle();
+
+    if (orderError || !order) {
+      return NextResponse.json(
+        { error: "Order not found." },
+        { status: 404, headers }
+      );
+    }
+
+    const currentStatus =
+      statusType === "order"
+        ? order.order_status
+        : order.shipping_status;
+
+    // 6. Prevent duplicate status updates
+    if (currentStatus === status) {
+      return NextResponse.json(
+        {
+          success: true,
+          message: "Status is already up to date.",
+        },
+        { status: 200, headers }
+      );
+    }
+
+    // 7. Update the correct status column
+    const updateColumn =
+      statusType === "order"
+        ? "order_status"
+        : "shipping_status";
+
+    const updatePayload =
+      statusType === "order"
+        ? {
+            order_status: status,
+            updated_at: new Date().toISOString(),
+          }
+        : {
+            shipping_status: status,
+            updated_at: new Date().toISOString(),
+          };
+
+    let updateQuery = supabase
+      .from("orders")
+      .update(updatePayload)
+      .eq("id", orderId);
+
+    // Only update if the status has not changed since it was fetched.
+    if (currentStatus === null) {
+      updateQuery = updateQuery.is(updateColumn, null);
+    } else {
+      updateQuery = updateQuery.eq(updateColumn, currentStatus);
+    }
+
+    const { data: updatedOrder, error: updateError } =
+      await updateQuery
+        .select("id")
+        .maybeSingle();
+
+    if (updateError) {
+      console.error("Order status update failed:", updateError);
+
+      return NextResponse.json(
+        { error: "Unable to update order status." },
+        { status: 400, headers }
+      );
+    }
+
+    if (!updatedOrder) {
+      return NextResponse.json(
+        {
+          error: "The order status changed or could not be updated. Refresh and try again.",
+        },
+        { status: 409, headers }
+      );
+    }
+
+    // 8. Determine the appropriate customer email
+    let heading = "";
+    let message = "";
+
+    if (statusType === "order" && status === "Processing") {
+      heading = "Your Order Is Being Prepared";
+
+      message =
+        "Your order has been received and is now being processed. We will keep you updated as it progresses.";
+    }
+
+    if (statusType === "shipping" && status === "Shipped") {
+      heading = "Your Order Is On Its Way";
+
+      message =
+        "Your order has been shipped and is on its way to you. Thank you for choosing Ssuxuluxe Hair.";
+    }
+
+    if (statusType === "shipping" && status === "Delivered") {
+      heading = "Your Order Has Been Delivered";
+
+      message =
+        "Your order has been marked as delivered. We hope you enjoy your Ssuxuluxe Hair purchase.";
+    }
+
+    // 9. Send customer email
+    if (heading && order.customer_email) {
+      try {
+        if (!process.env.RESEND_API_KEY) {
+          throw new Error("RESEND_API_KEY is missing.");
+        }
+
+        const resend = new Resend(process.env.RESEND_API_KEY);
+
+        const result = await resend.emails.send({
+          from: "Ssuxuluxe Hair <orders@ssusuluxe.org>",
+          to: order.customer_email,
+          subject: `${heading} - ${order.order_number}`,
+          html: statusEmail(
+            escapeHtml(
+              `${order.first_name} ${order.last_name}`
+            ),
+            escapeHtml(order.order_number),
+            heading,
+            message
+          ),
+        });
+
+        if (result.error) {
+          console.error("Status email failed:", result.error);
+        }
+      } catch (emailError) {
+        // Email failure should not undo a successful order update.
+        console.error("Status email error:", emailError);
+      }
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Order status updated successfully.",
+      },
+      { status: 200, headers }
+    );
+
+  } catch (error) {
+    console.error("Order status API error:", error);
+
+    return NextResponse.json(
+      {
+        error: "Something went wrong while updating the order.",
+      },
+      { status: 500, headers }
+    );
+  }
 }
