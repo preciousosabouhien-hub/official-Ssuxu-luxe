@@ -30,7 +30,7 @@ return (
         <a href="/" className="logo">
           <div className="footer-icon">
             <img
-              src="/Ssuxuluxe-hair.png"
+              src="/ssuxuluxe_hair.svg"
               alt="Ssuxuluxe Hair"
             />
           </div>
@@ -50,9 +50,9 @@ return (
         <h3>Customer Care</h3>
         <ul>
           <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/faq">Frequently Asked Questions</a></li>
-          <li><a href="/shipping-and-delivery">Shipping & Delivery</a></li>
-          <li><a href="/returns-and-refunds">Returns & Refunds</a></li>
+          <li><a href="/contact#faq">Frequently Asked Questions</a></li>
+          <li><a href="#">Shipping & Delivery Policy</a></li>
+          <li><a href="#">Returns & Refunds Policy</a></li>
         </ul>
       </div>
     </ScrollReveal>
@@ -61,9 +61,9 @@ return (
       <div className="footer-column">
         <h3>Information</h3>
         <ul>
-          <li><a href="/terms-and-conditions">Terms & Conditions</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Policy</a></li>
         </ul>
       </div>
     </ScrollReveal>

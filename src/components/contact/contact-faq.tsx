@@ -1,7 +1,7 @@
 import ScrollReveal from "@/components/scrollReveal";
 export default function ContactFaq(){
     return(
-          <section className="contact-faq">
+          <section className="contact-faq" id="faq">
                         <ScrollReveal delay={200}>
                             <p className="contact-eyebrow"> NEED MORE INFORMATION?</p>
                         </ScrollReveal>
