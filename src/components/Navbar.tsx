@@ -16,13 +16,15 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link href="/" className="logo" onClick={closeMenu}>
-        <div className="nav-icon">
+      <Link href="/"  onClick={closeMenu}>
+              <div className="logo">
           <img
-            src="/Ssuxuluxe-hair.png"
+            src="/ssuxuluxe_hair.svg"
             alt="Ssuxuluxe Hair"
-          />
+          /><span> Ssuxuluxe Hair</span>
         </div>
+
+
       </Link>
 
       <button

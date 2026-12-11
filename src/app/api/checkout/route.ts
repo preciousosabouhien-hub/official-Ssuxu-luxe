@@ -296,21 +296,21 @@ function adminOrderEmail({
             background: #FAF8F4;
             padding: 20px;
             margin: 25px 0;
-            border-left: 4px solid #fbff02;
+            border-left: 6px solid #04c024;
           ">
-            <p style="font-size: 12px; color: #fbff02">
+            <p style="font-size: 12px; color: #006912">
               ORDER NUMBER
             </p>
 
             <h2 style="
               font-family: Georgia, serif;
               margin: 5px 0;
-              color:#000;
+              color:#000000;
             ">
               ${orderNumber}
             </h2>
 
-            <p style="margin-bottom: 0;color:#000;">
+            <p style="margin-bottom: 0;color:#000000;">
               Order Total: <strong>$${subtotal} USD</strong>
             </p>
           </div>
@@ -319,7 +319,7 @@ function adminOrderEmail({
             Customer Details
           </h3>
 
-          <p style="font-size: 14px; line-height: 1.9; color: #000000;">
+          <p style="font-size: 14px; line-height: 1.9; color: #e7e3e3;">
             <strong>Name:</strong> ${customerName}<br />
             <strong>Email:</strong> ${customerEmail}<br />
             <strong>Phone:</strong> ${customerPhone}
@@ -331,7 +331,7 @@ function adminOrderEmail({
             Shipping Details
           </h3>
 
-          <p style="font-size: 14px; line-height: 1.9; color: #000000;">
+          <p style="font-size: 14px; line-height: 1.9; color: #ffffff;">
             <strong>Address:</strong><br />
             ${address}<br /><br />
 

@@ -115,13 +115,25 @@ letter-spacing: 1.6px;
 
 .logo {
 font-family: "Playfair Display", serif;
-font-size: 25px;
-font-weight: 600;
-white-space: nowrap;
+
 }
 
-.logo span {
-color: #a77c60;
+.logo img{
+ width:50px;
+ background: #fff;
+ border-radius:10px;
+ box-shadow: 0 3px 15px var(--complimentary-color-2);
+ height:50px;
+ display:inline;
+}
+.logo span{
+  display:flex;
+  margin-top:15px;
+  margin-left:10px;
+  float:right;
+  font-size:25px;
+  font-weight:bold;
+  color:var(--complimentary-color-2);
 }
 
 .nav-links {
@@ -464,20 +476,155 @@ color: var(--primary-color);
 font-size: 13px;
 line-height: 1.9; 
 }
+/* ==========================
+   FOOTER
+========================== */
 
 .footer {
-padding: 45px 20px;
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 14px;
-text-align: center;
+  width: 100%;
+  padding: 70px 7% 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 45px;
+  background: #000000;
+  color: #FAF8F4;
+  text-align: left;
 }
 
-.footer p {
-color: var(--muted);
-font-size: 11px;
-line-height: 1.7;
+.footer-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 45px;
+}
+
+/* Brand section */
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-icon img {
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+}
+
+.footer-tagline {
+  margin: 18px 0 10px;
+  color: #FAF8F4;
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+.footer-description {
+  max-width: 280px;
+  color: #D3C4B8;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Footer columns */
+
+.footer-column h3 {
+  margin-bottom: 20px;
+  color: #FAF8F4;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-column a {
+  color: #D3C4B8;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #C6A27E;
+}
+
+/* Copyright section */
+
+.footer-bottom {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(250, 248, 244, 0.18);
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #C9B9AD;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ==========================
+   RESPONSIVE FOOTER
+========================== */
+
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer {
+    padding: 50px 25px 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+
+  .footer-description {
+    max-width: 320px;
+  }
+
+  .footer-column h3 {
+    font-size: 15px;
+  }
+
+  .footer-column a {
+    font-size: 11px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 900px) {
@@ -520,9 +667,21 @@ left: 6%;
 }
 }
 
+@media (max-width: 690px){
+ .logo span{
+  display:flex;
+  font-size:13px;
+  font-weight:bold;
+} 
+}
+
 @media (max-width: 650px) {
 .announcement {
 font-size: 9px;
+}
+
+.logo span{
+  font-size:20px;
 }
 
 .navbar {
@@ -536,6 +695,7 @@ font-size: 21px;
 
 .menu-toggle {
 display: block;
+height:20px;
 }
 
 .nav-links {
