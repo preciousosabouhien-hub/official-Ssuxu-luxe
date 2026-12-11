@@ -89,7 +89,7 @@ return (
   </div>
   <div className="footer-bottom">
     <p>
-      © year Ssuxuluxe Hair. All rights reserved.
+      © 2026 Ssuxuluxe Hair. All rights reserved.
     </p>
   </div>
 </footer>

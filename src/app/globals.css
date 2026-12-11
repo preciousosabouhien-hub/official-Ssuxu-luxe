@@ -667,7 +667,7 @@ left: 6%;
 }
 }
 
-@media (max-width: 690px){
+@media (max-width: 720px){
  .logo span{
   display:flex;
   font-size:13px;
@@ -680,12 +680,7 @@ left: 6%;
 font-size: 9px;
 }
 
-.logo span{
-  font-size:20px;
-}
-
 .navbar {
-
 min-height: 72px;
 }
 
