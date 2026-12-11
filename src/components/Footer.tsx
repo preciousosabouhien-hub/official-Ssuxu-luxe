@@ -1,5 +1,5 @@
  import ScrollReveal from "./scrollReveal";
- import { useEffect, useState } from "react";
+ import { connection } from "next/server";
 
 const socialLinks = [
 {
@@ -20,11 +20,10 @@ href: "https://www.pinterest.com/yourusername/",
 },
 ];
 
-export default function Footer() {
-  const [year, setYear] = useState("2026");
-  useEffect(() => {
-    setYear(new Date().getFullYear().toString());
-  }, []);
+export default async function Footer() {
+ await connection();
+
+ const year = new Date().getFullYear();
 
 return (
       <footer className="footer" id="contact">
