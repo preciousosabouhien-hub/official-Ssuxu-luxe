@@ -20,11 +20,7 @@ href: "https://www.pinterest.com/yourusername/",
 },
 ];
 
-export default async function Footer() {
- await connection();
-
- const year = new Date().getFullYear();
-
+export default function Footer() {
 return (
       <footer className="footer" id="contact">
     <div className="footer-container">
@@ -93,7 +89,7 @@ return (
   </div>
   <div className="footer-bottom">
     <p>
-      © {year} Ssuxuluxe Hair. All rights reserved.
+      © year Ssuxuluxe Hair. All rights reserved.
     </p>
   </div>
 </footer>
