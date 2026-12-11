@@ -1,4 +1,5 @@
  import ScrollReveal from "./scrollReveal";
+ import { useEffect, useState } from "react";
 
 const socialLinks = [
 {
@@ -20,6 +21,11 @@ href: "https://www.pinterest.com/yourusername/",
 ];
 
 export default function Footer() {
+  const [year, setYear] = useState("2026");
+  useEffect(() => {
+    setYear(new Date().getFullYear().toString());
+  }, []);
+
 return (
       <footer className="footer" id="contact">
     <div className="footer-container">
@@ -88,7 +94,7 @@ return (
   </div>
   <div className="footer-bottom">
     <p>
-      © {new Date().getFullYear()} Ssuxuluxe Hair. All rights reserved.
+      © {year} Ssuxuluxe Hair. All rights reserved.
     </p>
   </div>
 </footer>
