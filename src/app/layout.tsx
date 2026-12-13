@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
 import "./globals.css";
+import CookieConsent from "@/components/CookieConsent";
 
 // font awesome installation
 import { config, library } from "@fortawesome/fontawesome-svg-core";
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <CartProvider>{children}</CartProvider></body>
+        <CartProvider>{children}<CookieConsent /></CartProvider></body>
     </html>
   );
 }
