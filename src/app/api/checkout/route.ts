@@ -44,31 +44,24 @@ function customerOrderEmail({
         border-radius:10px;
       ">
 
-        <div style="
-          background: #ff0697;
-          padding: 35px 20px;
-          text-align: center;
-          border-top-left-radius:10px;
-          border-top-right-radius:10px;
-        ">
-          <h1 style="
-            color: #ffffff;
-            font-family: Georgia, serif;
-            font-size: 27px;
-            letter-spacing: 2px;
-            margin: 0;
-          ">
-            SSUXULUXE HAIR
-          </h1>
+<div style="max-width:600px;margin:auto;color:#fff;background:#050505;padding:35px;border:none;border-bottom:1px solid #fff;max-height:230px;">
 
-          <p style="
-            color:#fff;
-            font-size: 11px;
-            letter-spacing: 3px;
-            margin-bottom: 0;
-          ">
+  <div style="text-align:center;margin-bottom:25px;">
+    <img
+      src="https://www.ssusuluxe.org/ssuxuluxe_hair.svg"
+      alt="Ssuxuluxe Hair"
+      width="150"
+      style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto;background-color: #fff;border-radius: 10px;box-shadow: 0 20px 70px rgba(252, 8, 191, 0.76);"
+    />
+  </div>
+
+  <h3 style="color:#ff0697f5;font-size:15px;letter-spacing:3px;font-weight:bold;text-align: center;">
+    SSUXULUXE HAIR
+  </h3>
+          <h6 style="font-size:10px;letter-spacing:3px;text-align:center;
+          color:#ffffff;">
             LUXURY IN EVERY STRAND
-          </p>
+</h6>
         </div>
 
         <div style="padding: 40px 30px;">
@@ -248,30 +241,28 @@ function adminOrderEmail({
         border-radius:10px;
       ">
 
-        <div style="
-          background: #000000;
-          padding: 30px;
-          text-align: center;
-          border-top-right-radius:10px;
-          border-top-left-radius:10px;
-        ">
-          <h1 style="
-            color: #cb81ce;
-            font-family: Georgia, serif;
-            letter-spacing: 2px;
-            font-size: 25px;
-            margin: 0;
-          ">
-            SSUXULUXE HAIR
-          </h1>
+       
+<div style="max-width:600px;margin:auto;color:#fff;background:#050505;padding:35px;border:none;
+border-top-right-radius:10px;border-top-left-radius:10px;border-bottom:1px solid #fff;max-height:230px;">
 
-          <p style="
-            color: #fff;
-            font-size: 11px;
-            letter-spacing: 2px;
-          ">
-            ADMINISTRATION NOTIFICATION
-          </p>
+  <div style="text-align:center;margin-bottom:25px;">
+    <img
+      src="https://www.ssusuluxe.org/ssuxuluxe_hair.svg"
+      alt="Ssuxuluxe Hair"
+      width="150"
+      style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto;background-color: #fff;border-radius: 10px;box-shadow: 0 20px 70px rgba(252, 8, 191, 0.76);"
+    />
+  </div>
+
+  <h3 style="color:#fff;font-size:15px;letter-spacing:3px;font-weight:bold;text-align: center;">
+    SSUXULUXE HAIR
+  </h3>
+          <h6 style="font-size:10px;letter-spacing:3px;text-align:center;
+          color:#ffffff;">
+            LUXURY IN EVERY STRAND
+</h6>
+           <h6 style="font-size:8px;letter-spacing: 1.5;color:#c90be2;text-align:center;"> ADMIN NOTIFICATION
+           </h6>
         </div>
 
         <div style="padding: 35px 30px;">
@@ -368,7 +359,7 @@ function adminOrderEmail({
           border-bottom-right-radius: 10px;
         ">
           <p style="
-            color: #cb81ce;
+            color: #c90be2;
             font-size: 12px;
             letter-spacing: 1px;
           ">

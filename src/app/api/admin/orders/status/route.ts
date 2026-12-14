@@ -50,7 +50,7 @@ function statusEmail(
   message: string
 ) {
   return `
-     <div style="background:#FAF8F4;padding:40px 15px;
+    <div style="background:#FAF8F4;padding:40px 15px;
      font-family:Arial,sans-serif;color: #ff0697;">
       <div style="max-width:600px;margin:auto;
       background:#000000;padding:40px 30px;
@@ -58,17 +58,25 @@ function statusEmail(
       border:1px solid #ffffff;
       border-radius:10px;">
 
-        <div style="text-align:center;
-        border-bottom:1px solid #ffffff;padding-bottom:25px;">
-          <h1 style="font-family:Georgia,serif;
-          letter-spacing:3px;font-size:25px;margin:0;">
-            SSUXULUXE HAIR
-          </h1>
+     
+<div style="max-width:600px;margin:auto;color:#fff;background:#050505;padding:35px;border:1px solid #eee5dc;border-radius:10px;max-height:230px;">
 
-          <p style="font-size:10px;letter-spacing:3px;
+  <div style="text-align:center;margin-bottom:25px;">
+    <img
+      src="https://www.ssusuluxe.org/ssuxuluxe_hair.svg"
+      alt="Ssuxuluxe Hair"
+      width="150"
+      style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto;background-color: #fff;border-radius: 10px;box-shadow: 0 20px 70px rgba(252, 8, 191, 0.76);"
+    />
+  </div>
+
+  <h3 style="color:#a756bb;font-size:15px;letter-spacing:3px;font-weight:bold;text-align: center;">
+    SSUXULUXE HAIR
+  </h3>
+          <h6 style="font-size:10px;letter-spacing:3px;text-align:center;
           color:#ffffff;">
             LUXURY IN EVERY STRAND
-          </p>
+</h6>
         </div>
 
         <div style="padding:35px 0;text-align:center;">

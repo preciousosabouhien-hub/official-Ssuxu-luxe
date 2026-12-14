@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     }
 
     const recipients = (
-      process.env.ADMIN_NOTIFICATION_EMAILS || ""
+      process.env.ADMIN_NOTIFICATION_EMAIL || ""
     )
       .split(",")
       .map((email) => email.trim())
@@ -116,17 +116,26 @@ export async function POST(request: Request) {
       replyTo: customerEmail,
       subject: `Contact Enquiry: ${subject}`,
       html: `
-        <div style="background:#FAF8F4;padding:40px 20px;font-family:Arial,sans-serif;color:#3D2920;">
-          <div style="max-width:600px;margin:auto;background:#ffffff;padding:35px;border:1px solid #eee5dc;">
-            <p style="color:#98765B;font-size:11px;letter-spacing:3px;font-weight:bold;">
-              SSUXULUXE HAIR
-            </p>
+          <div style="max-width:600px;margin:auto;color:#fff;background:#050505;padding:35px;border:1px solid #eee5dc;border-radius:10px;">
+
+  <div style="text-align:center;margin-bottom:25px;">
+    <img
+      src="https://www.ssusuluxe.org/ssuxuluxe_hair.svg"
+      alt="Ssuxuluxe Hair"
+      width="150"
+      style="display:block;width:150px;max-width:100%;height:auto;margin:0 auto;background-color: #fff;border-radius: 10px;box-shadow: 0 20px 70px rgba(252, 8, 191, 0.76);"
+    />
+  </div>
+
+  <p style="color:#a756bb;font-size:11px;letter-spacing:3px;font-weight:bold;">
+    SSUXULUXE HAIR
+  </p>
 
             <h1 style="font-family:Georgia,serif;font-size:27px;font-weight:normal;">
               New Customer Enquiry
             </h1>
 
-            <p style="color:#75675E;font-size:14px;line-height:1.8;">
+            <p style="color:#a756bb;font-size:14px;line-height:1.8;">
               A customer has submitted a message through your website contact form.
             </p>
 
@@ -141,13 +150,13 @@ export async function POST(request: Request) {
               Customer Message
             </h3>
 
-            <p style="color:#75675E;font-size:14px;line-height:1.9;">
+            <p style="color:#a756bb;font-size:14px;line-height:1.9;">
               ${safeMessage}
             </p>
 
             <hr style="border:none;border-top:1px solid #eee5dc;margin:30px 0;">
 
-            <p style="color:#98765B;font-size:11px;">
+            <p style="color:#a756bb;font-size:11px;">
               Ssuxuluxe Hair Customer Support
             </p>
           </div>
