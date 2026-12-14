@@ -549,6 +549,9 @@ line-height: 1.9;
   gap: 13px;
 }
 
+.footer-icons{
+  padding:10px 5px;
+}
 .footer-column a {
   color:var(--muted);
   font-size: 12px;
@@ -1752,7 +1755,6 @@ margin: 15px 0;
 .about-closing{
   text-align: center;
   padding: 110px 20px;
-  border-bottom: 2px solid var(--primary-btn-color);
 }
 
 .about-closing h2 {
@@ -2977,4 +2979,21 @@ margin: 15px 0;
   .policy-updated {
     margin-bottom: 35px;
   }
+}
+
+.policy-container section ul {
+  margin: 12px 0 18px;
+  padding-left: 22px;
+}
+
+.policy-container section li {
+  margin-bottom: 10px;
+  padding-left: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.policy-container section li::marker {
+  color: #fff;
 }

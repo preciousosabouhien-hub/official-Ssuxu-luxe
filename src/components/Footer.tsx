@@ -1,24 +1,5 @@
  import ScrollReveal from "./scrollReveal";
- import { connection } from "next/server";
-
-const socialLinks = [
-{
-name: "Instagram",
-href: "https://www.instagram.com/yourusername/",
-},
-{
-name: "TikTok",
-href: "https://www.tiktok.com/@yourusername",
-},
-{
-name: "Facebook",
-href: "https://www.facebook.com/yourusername",
-},
-{
-name: "Pinterest",
-href: "https://www.pinterest.com/yourusername/",
-},
-];
+ import {FacebookIcon, InstagramIcon, TikTokIcon, PinterestIcon, } from "./SocialIcons";
 
 export default function Footer() {
 return (
@@ -61,9 +42,9 @@ return (
       <div className="footer-column">
         <h3>Information</h3>
         <ul>
-          <li><a href="#">Terms & Conditions</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="/terms-and-conditions">Terms of service</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/cookies-policy">Cookie Policy</a></li>
         </ul>
       </div>
     </ScrollReveal>
@@ -71,19 +52,14 @@ return (
     <ScrollReveal delay={500}>
       <div className="footer-column">
         <h3>Follow Us</h3>
-        <ul>
-          {socialLinks.map((social) => (
-            <li key={social.name}>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {social.name}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <a href="https://www.instagram.com/ssuxu_luxury_hair/" target="_blank" rel="noopener noreferrer" className="footer-icons"> 
+         <InstagramIcon size={20} /></a>
+         <a href="#" target="_blank" rel="noopener noreferrer" className="footer-icons">
+          <FacebookIcon size={20} /></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" className="footer-icons"> 
+            <TikTokIcon size={20} /></a>
+           <a href="#" target="_blank" rel="noopener noreferrer" className="footer-icons">
+            <PinterestIcon size={20} /></a>
       </div>
     </ScrollReveal>
   </div>
