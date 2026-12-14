@@ -32,8 +32,8 @@ return (
         <ul>
           <li><a href="/contact">Contact Us</a></li>
           <li><a href="/contact#faq">Frequently Asked Questions</a></li>
-          <li><a href="#">Shipping & Delivery Policy</a></li>
-          <li><a href="#">Returns & Refunds Policy</a></li>
+          <li><a href="/shipping-and-delivery">Shipping & Delivery Policy</a></li>
+          <li><a href="/returns-and-refunds">Returns & Refunds Policy</a></li>
         </ul>
       </div>
     </ScrollReveal>
