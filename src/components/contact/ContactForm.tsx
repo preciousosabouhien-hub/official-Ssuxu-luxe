@@ -54,6 +54,7 @@ export default function ContactForm() {
   };
 
   return (
+    <section id="contact">
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="form-row">
         <div className="form-group">
@@ -137,6 +138,6 @@ export default function ContactForm() {
           {error}
         </p>
       )}
-    </form>
+    </form></section>
   );
 }

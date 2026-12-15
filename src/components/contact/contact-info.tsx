@@ -17,7 +17,7 @@ export default function ContactInfo(){
                                     <span> <FontAwesomeIcon icon={faEnvelope} /></span>
                                     <h3> Email Support</h3>
                                     <p>Have a question? Send us an email.</p>
-                                    <a href="mailto:REPLACE_WITH_BUSINESS_EMAIL">
+                                    <a href="#contact">
                                         Contact via Email</a>
                                 </article>
                                 </ScrollReveal>
